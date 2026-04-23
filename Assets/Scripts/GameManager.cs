@@ -9,10 +9,14 @@ public class GameManager : MonoBehaviour
     public GameObject ShieldPickup;
     public GameObject enemyOnePrefab;
     public GameObject enemyTwoPrefab;
+    public GameObject CoinPrefab;
     public float horizontalScreenSize;
     public float verticalScreenSize;
 
     public TextMeshProUGUI livesText;
+    public TextMeshProUGUI ScoreText;
+
+    public int score = 0;
 
     // Start is called before the first frame update
     void Start()
@@ -25,6 +29,9 @@ public class GameManager : MonoBehaviour
         InvokeRepeating("CreateEnemyOne", 1, 2);
         InvokeRepeating("CreateEnemyTwo", 1, 1);
         InvokeRepeating("CreateShieldPickup", 10, 20);
+        InvokeRepeating("CreateCoin", 5, 5);
+
+        ScoreText.text = "Score: " + score;
     }
 
     void CreateSky()
@@ -40,6 +47,10 @@ public class GameManager : MonoBehaviour
        
     }
 
+    void CreateCoin()
+    {
+        Instantiate(CoinPrefab, new Vector3(Random.Range(-horizontalScreenSize, horizontalScreenSize) * .9f, verticalScreenSize - 5f, 0), Quaternion.identity);
+    }
     void CreateEnemyOne()
     {
         Instantiate(enemyOnePrefab, new Vector3(Random.Range(-horizontalScreenSize, horizontalScreenSize) * .9f, verticalScreenSize, 0), Quaternion.identity);
@@ -52,9 +63,14 @@ public class GameManager : MonoBehaviour
     {
         Instantiate(ShieldPickup, new Vector3(Random.Range(-horizontalScreenSize, horizontalScreenSize) * .9f, verticalScreenSize - 5f, 0), Quaternion.identity);
     }
-
+    
     public void ChangeLivesText (int currentLives)
     {
         livesText.text = "lives: " + currentLives;
+    }
+    public void AddScore(int earnedScore)
+    {
+        score += earnedScore;
+        ScoreText.text = "Score: " + score;
     }
 }

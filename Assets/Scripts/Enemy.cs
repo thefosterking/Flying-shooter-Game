@@ -9,7 +9,7 @@ public class Enemy : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+        gameManager = GameObject.Find("GameManager").GetComponent<GameManager>();
     }
 
     private void OnTriggerEnter2D(Collider2D whatDidIHit)
@@ -24,7 +24,7 @@ public class Enemy : MonoBehaviour
         {
             Destroy(whatDidIHit.gameObject);
             Instantiate(explosionPrefab, transform.position, Quaternion.identity);
-            //add score to the game manager
+            gameManager.AddScore(5);
             Destroy(this.gameObject);
         }
     }

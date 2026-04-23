@@ -13,7 +13,7 @@ public class Shield : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+        Destroy(this.gameObject, shieldDuration);
     }
     private void OnTriggerEnter2D(Collider2D other)
     {
